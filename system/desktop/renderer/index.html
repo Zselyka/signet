@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'"
+  >
+  <title>Signet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="appShell" class="app-shell">
+    <!-- Left Navigation Rail (full height y = 0 to 100vh) -->
+    <aside id="appSidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-inner">
+        <div class="sidebar-header">
+          <div class="brand-lockup">
+            <svg
+              class="brand-mark"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                class="signet-svg-stroke"
+                x="1.5"
+                y="3.5"
+                width="15"
+                height="11"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.3"
+              />
+              <path
+                class="signet-svg-stroke"
+                d="M2 4.5L9 9.5L16 4.5"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <polygon
+                class="signet-svg-seal"
+                points="9,6.7 11.8,9.5 9,12.3 6.2,9.5"
+                stroke-width="0.9"
+              />
+            </svg>
+            <span class="brand-name">Signet</span>
+            <span id="prototypeTag" class="brand-tag" hidden>(prototype)</span>
+          </div>
+
+          <button
+            type="button"
+            id="btnSidebarCollapse"
+            class="icon-btn sidebar-toggle-btn"
+            title="Collapse sidebar (Ctrl+B)"
+            aria-label="Collapse sidebar"
+            aria-controls="appSidebar"
+            aria-expanded="true"
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.75" y="2.5" width="12.5" height="11" rx="2" stroke="currentColor" stroke-width="1.3" />
+              <path d="M5.75 2.5V13.5" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-body">
+          <nav class="nav-list" aria-label="Workbench views">
+            <button
+              type="button"
+              class="nav-btn is-active"
+              data-view="triage"
+              title="Triage (Ctrl+1)"
+              aria-current="page"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="1.75" y="3" width="12.5" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2.25 4.25L8 8.5L13.75 4.25" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="nav-label">Triage</span>
+            </button>
+
+            <button
+              type="button"
+              class="nav-btn"
+              data-view="history"
+              title="History (Ctrl+2)"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.75" stroke="currentColor" stroke-width="1.3" />
+                <path d="M8 4.75V8.25L10.4 9.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="nav-label">History</span>
+              <span id="historyNavCount" class="nav-count mono" hidden></span>
+            </button>
+
+            <button
+              type="button"
+              class="nav-btn"
+              data-view="extension"
+              title="Extension (Ctrl+3)"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="2" y="2.5" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2 5.75H14" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="4.5" cy="4.1" r="0.7" fill="currentColor" />
+                <circle cx="6.8" cy="4.1" r="0.7" fill="currentColor" />
+              </svg>
+              <span class="nav-label">Extension</span>
+            </button>
+
+            <div class="nav-divider" role="separator" aria-hidden="true"></div>
+
+            <button
+              type="button"
+              class="nav-btn"
+              data-view="environment"
+              title="Environment (Ctrl+4)"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 4.5H13M3 8H13M3 11.5H13" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                <circle class="nav-slider-dot" cx="5.5" cy="4.5" r="1.4" stroke="currentColor" stroke-width="1.3" />
+                <circle class="nav-slider-dot" cx="10.5" cy="8" r="1.4" stroke="currentColor" stroke-width="1.3" />
+                <circle class="nav-slider-dot" cx="7" cy="11.5" r="1.4" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+              <span class="nav-label">Environment</span>
+            </button>
+
+            <button
+              type="button"
+              class="nav-btn"
+              data-view="logs"
+              title="Logs (Ctrl+5)"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="1.75" y="2.5" width="12.5" height="11" rx="1.75" stroke="currentColor" stroke-width="1.3" />
+                <path d="M4.5 6.25L6.75 8L4.5 9.75M8.25 9.75H11.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="nav-label">Logs</span>
+            </button>
+
+            <button
+              type="button"
+              class="nav-btn"
+              data-view="settings"
+              title="Settings (Ctrl+6)"
+            >
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="2.1" stroke="currentColor" stroke-width="1.3" />
+                <path
+                  d="M6.8 2.25H9.2L9.6 3.75C10.1 3.92 10.55 4.18 10.95 4.52L12.42 4.12L13.62 6.2L12.52 7.28C12.57 7.52 12.6 7.76 12.6 8C12.6 8.24 12.57 8.48 12.52 8.72L13.62 9.8L12.42 11.88L10.95 11.48C10.55 11.82 10.1 12.08 9.6 12.25L9.2 13.75H6.8L6.4 12.25C5.9 12.08 5.45 11.82 5.05 11.48L3.58 11.88L2.38 9.8L3.48 8.72C3.43 8.48 3.4 8.24 3.4 8C3.4 7.76 3.43 7.52 3.48 7.28L2.38 6.2L3.58 4.12L5.05 4.52C5.45 4.18 5.9 3.92 6.4 3.75L6.8 2.25Z"
+                  stroke="currentColor"
+                  stroke-width="1.25"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="nav-label">Settings</span>
+            </button>
+          </nav>
+        </div>
+
+        <footer class="sidebar-footer">
+          <button
+            type="button"
+            id="sidebarEngineBox"
+            class="engine-status-block"
+            title="Open environment diagnostics"
+          >
+            <span class="engine-status-row">
+              <span id="engineStatusDot" class="status-dot is-starting" aria-hidden="true"></span>
+              <span id="engineStatusLabel" class="engine-status-label">Starting engine</span>
+            </span>
+            <span class="engine-specs">
+              <span id="engineSpecModel" class="engine-spec mono">–</span>
+              <span id="engineSpecThresholds" class="engine-spec engine-spec-dim mono">– / – / –</span>
+            </span>
+          </button>
+        </footer>
+      </div>
+    </aside>
+
+    <!-- Right Main Workspace -->
+    <div class="workspace">
+      <!-- Borderless Draggable Top Strip (exact match with titleBarOverlay) -->
+      <div class="workspace-top" aria-label="Window drag bar">
+        <div class="workspace-top-left">
+          <button
+            type="button"
+            id="btnSidebarExpand"
+            class="icon-btn sidebar-toggle-btn"
+            title="Expand sidebar (Ctrl+B)"
+            aria-label="Expand sidebar"
+            aria-controls="appSidebar"
+            aria-expanded="false"
+          >
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="1.75" y="2.5" width="12.5" height="11" rx="2" stroke="currentColor" stroke-width="1.3" />
+              <path d="M5.75 2.5V13.5" stroke="currentColor" stroke-width="1.3" />
+            </svg>
+          </button>
+
+          <div class="workspace-brand">
+            <svg
+              class="brand-mark"
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              aria-hidden="true"
+            >
+              <rect
+                class="signet-svg-stroke"
+                x="1.5"
+                y="3.5"
+                width="15"
+                height="11"
+                rx="1.5"
+                stroke="currentColor"
+                stroke-width="1.3"
+              />
+              <path
+                class="signet-svg-stroke"
+                d="M2 4.5L9 9.5L16 4.5"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <polygon
+                class="signet-svg-seal"
+                points="9,6.7 11.8,9.5 9,12.3 6.2,9.5"
+                stroke-width="0.9"
+              />
+            </svg>
+            <span class="brand-name">Signet</span>
+            <span id="prototypeTagCollapsed" class="brand-tag" hidden>(prototype)</span>
+          </div>
+
+          <span class="workspace-crumb-sep" aria-hidden="true">/</span>
+          <span id="workspaceViewLabel" class="workspace-view-pill">Triage</span>
+        </div>
+
+        <div class="workspace-drag-region" aria-hidden="true"></div>
+      </div>
+
+      <!-- Scrollable Content Stage -->
+      <main class="stage">
+        <div id="globalNotice" class="banner banner-warn stage-notice" hidden role="status"></div>
+
+        <!-- View 1: Triage Workbench -->
+        <section id="view-triage" class="view is-active" aria-label="Email triage">
+          <div class="triage-grid">
+            <!-- Left Composer Card -->
+            <div class="triage-input-col">
+              <div class="card input-card">
+                <div class="segmented" role="tablist" aria-label="Input mode">
+                  <button
+                    type="button"
+                    id="modePasteBtn"
+                    class="segmented-btn is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-input-mode="paste"
+                  >
+                    Paste email
+                  </button>
+                  <button
+                    type="button"
+                    id="modeEmlBtn"
+                    class="segmented-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-input-mode="eml"
+                  >
+                    Upload .eml
+                  </button>
+                </div>
+
+                <!-- Paste Input Mode (Unified Composer Surface) -->
+                <div id="pasteInputPanel" class="input-mode-panel">
+                  <div class="composer-surface">
+                    <input
+                      id="subjectInput"
+                      type="text"
+                      class="composer-subject"
+                      placeholder="Subject (optional)"
+                      aria-label="Subject (optional)"
+                      autocomplete="off"
+                      spellcheck="false"
+                    >
+                    <textarea
+                      id="bodyInput"
+                      class="composer-body"
+                      rows="12"
+                      placeholder="Paste email text"
+                      aria-label="Email message text"
+                      spellcheck="false"
+                    ></textarea>
+                  </div>
+
+                  <div class="input-aux-row">
+                    <div id="exampleMenuWrap" class="example-menu-wrap">
+                      <button
+                        type="button"
+                        id="btnLoadExample"
+                        class="btn btn-secondary btn-sm example-trigger-btn"
+                        aria-haspopup="menu"
+                        aria-expanded="false"
+                        aria-controls="exampleMenu"
+                      >
+                        <span>Load example</span>
+                        <span class="example-chevron" aria-hidden="true">&#9662;</span>
+                      </button>
+                      <div
+                        id="exampleMenu"
+                        class="example-menu"
+                        role="menu"
+                        aria-label="Example email fixtures"
+                        hidden
+                      ></div>
+                    </div>
+                    <button type="button" id="btnClearInput" class="text-btn">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                <!-- EML Upload Mode -->
+                <div id="emlInputPanel" class="input-mode-panel" hidden>
+                  <div
+                    id="emlDropzone"
+                    class="dropzone"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Drop .eml file or browse"
+                  >
+                    <div class="dropzone-title">Drop .eml file or browse</div>
+                    <div class="dropzone-hint mono">Max 5 MB · parsed locally</div>
+                  </div>
+
+                  <div id="emlFileInfo" class="file-chip" hidden>
+                    <div class="file-chip-meta">
+                      <div id="emlFileName" class="file-chip-name mono"></div>
+                      <div id="emlFileSize" class="file-chip-size mono"></div>
+                    </div>
+                    <button type="button" id="btnClearEml" class="text-btn">Remove</button>
+                  </div>
+                </div>
+
+                <div class="input-footer">
+                  <label class="checkbox-row" for="chkCommentary">
+                    <input type="checkbox" id="chkCommentary" checked>
+                    <span>Local Llama commentary</span>
+                  </label>
+
+                  <button type="button" id="btnAnalyse" class="btn btn-primary btn-analyse">
+                    Analyse
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Inspection Column -->
+            <div class="triage-inspect-col">
+              <div id="prototypeBanner" class="banner banner-error" hidden role="alert">
+                Prototype build: classifier head is not fine-tuned. Verdicts are placeholders only. Do not act on them.
+              </div>
+
+              <div id="triageError" class="banner banner-error" hidden role="alert"></div>
+
+              <!-- Standby Card -->
+              <div id="triageEmpty" class="card-quiet standby-card">
+                <div id="standbyProbTable" class="prob-table">
+                  <div class="prob-row">
+                    <div class="prob-label">legitimate email</div>
+                    <div class="prob-track"></div>
+                    <div class="prob-val is-zero mono">–</div>
+                  </div>
+                  <div class="prob-row">
+                    <div class="prob-label">phishing with lower AI-text resemblance</div>
+                    <div class="prob-track"></div>
+                    <div class="prob-val is-zero mono">–</div>
+                  </div>
+                  <div class="prob-row">
+                    <div class="prob-label">phishing with higher AI-text resemblance</div>
+                    <div class="prob-track"></div>
+                    <div class="prob-val is-zero mono">–</div>
+                  </div>
+                </div>
+
+                <div id="standbyRules" class="standby-rules mono">
+                  Loading operating thresholds…
+                </div>
+
+                <div class="standby-scope">
+                  <div class="scope-heading">Scope</div>
+                  <ul id="emptyScopeList" class="scope-list"></ul>
+                </div>
+              </div>
+
+              <!-- Active Analysis Stack -->
+              <div id="triageResult" class="result-stack" hidden>
+                <!-- Card 1: Verdict and Probabilities -->
+                <div class="card verdict-panel">
+                  <div class="card-header verdict-card-header">
+                    <h2 class="card-heading">Classifier result</h2>
+                    <div class="card-header-actions">
+                      <button type="button" id="btnCopyTriageSummary" class="ghost-link-btn">
+                        Copy summary
+                      </button>
+                    </div>
+                  </div>
+                  <div id="verdictCard" class="verdict-card">
+                    <div class="verdict-header-row">
+                      <div class="verdict-title-group">
+                        <div id="verdictHeadline" class="verdict-headline"></div>
+                        <div id="verdictSubcopy" class="verdict-subcopy" hidden></div>
+                      </div>
+                      <div id="verdictConfidenceWrap" class="verdict-confidence" hidden>
+                        <span class="verdict-confidence-label">Confidence</span>
+                        <span id="verdictConfidenceVal" class="verdict-confidence-val mono"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="telemetryStrip" class="telemetry-strip mono"></div>
+                  <div id="triageInvarianceProof" class="invariance-proof mono" hidden></div>
+
+                  <div class="prob-section">
+                    <div id="probTable" class="prob-table"></div>
+                    <p id="probFootnote" class="footnote">
+                      AI-text resemblance reflects training-group similarity, never proof of authorship.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Card 2: Commentary -->
+                <div id="commentaryCard" class="card-quiet commentary-card">
+                  <h2 id="commentaryHeading" class="card-heading">Commentary</h2>
+                  <div id="commentaryContainer" class="commentary-box"></div>
+                </div>
+
+                <!-- Card 3: Evidence -->
+                <div class="card evidence-card">
+                  <div id="evidenceTabList" class="underline-tabs" role="tablist" aria-label="Evidence details">
+                    <button
+                      type="button"
+                      id="tabBtnMessage"
+                      class="tab-btn is-active"
+                      role="tab"
+                      aria-selected="true"
+                      data-evidence-tab="message"
+                    >
+                      Message
+                    </button>
+                    <button
+                      type="button"
+                      id="tabBtnHeaders"
+                      class="tab-btn"
+                      role="tab"
+                      aria-selected="false"
+                      data-evidence-tab="headers"
+                    >
+                      Headers
+                    </button>
+                    <button
+                      type="button"
+                      id="tabBtnScope"
+                      class="tab-btn"
+                      role="tab"
+                      aria-selected="false"
+                      data-evidence-tab="scope"
+                    >
+                      Scope
+                    </button>
+                  </div>
+
+                  <div id="panelMessage" class="evidence-panel"></div>
+                  <div id="panelHeaders" class="evidence-panel" hidden></div>
+                  <div id="panelScope" class="evidence-panel" hidden></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 2: Session History (RAM-Only Unified Feed) -->
+        <section id="view-history" class="view" aria-label="Session history" hidden>
+          <div class="history-shell">
+            <div class="view-header-bar">
+              <div class="view-header-left">
+                <h1 class="view-heading">Session history</h1>
+                <div id="historySummary" class="view-header-meta mono">RAM-only · cleared on exit</div>
+              </div>
+              <div class="button-group">
+                <button type="button" id="btnRefreshHistory" class="btn btn-secondary btn-sm">
+                  Refresh
+                </button>
+                <button type="button" id="btnClearHistory" class="btn btn-secondary btn-sm" disabled>
+                  Clear session
+                </button>
+              </div>
+            </div>
+
+            <div id="historyError" class="banner banner-error" hidden role="alert"></div>
+
+            <div class="history-grid">
+              <!-- Left Feed Card -->
+              <div id="historyListCard" class="card history-feed-card">
+                <div
+                  id="historyFilterBar"
+                  class="history-filter-bar"
+                  role="tablist"
+                  aria-label="Filter history by verdict"
+                  hidden
+                >
+                  <button
+                    type="button"
+                    class="history-filter-btn is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-history-filter="all"
+                  >
+                    All
+                  </button>
+                  <button
+                    type="button"
+                    class="history-filter-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-history-filter="flagged"
+                  >
+                    Flagged
+                  </button>
+                  <button
+                    type="button"
+                    class="history-filter-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-history-filter="review"
+                  >
+                    Review
+                  </button>
+                  <button
+                    type="button"
+                    class="history-filter-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-history-filter="legitimate"
+                  >
+                    Legitimate
+                  </button>
+                </div>
+                <div id="historyEmptyList" class="history-empty-state">
+                  No messages analysed in this session.
+                </div>
+                <div
+                  id="historyFeedList"
+                  class="history-feed-list"
+                  role="listbox"
+                  aria-label="Session analysis entries"
+                  hidden
+                ></div>
+              </div>
+
+              <!-- Right Forensic Inspector -->
+              <div id="historyDetailPane" class="history-detail-pane">
+                <div id="historyDetailEmpty" class="card-quiet history-detail-empty">
+                  Run an analysis in Triage or the Chrome extension to inspect results here.
+                </div>
+
+                <div id="historyDetailContent" class="result-stack" hidden>
+                  <!-- Card 1: Verdict and Probabilities -->
+                  <div class="card verdict-panel">
+                    <div class="card-header history-verdict-header">
+                      <div class="history-verdict-title">
+                        <h2 class="card-heading">Classifier result</h2>
+                        <div id="historySourceMeta" class="muted-mono mono"></div>
+                      </div>
+                      <div class="card-header-actions">
+                        <button type="button" id="btnCopyHistorySummary" class="ghost-link-btn">
+                          Copy summary
+                        </button>
+                        <button type="button" id="btnOpenHistoryInTriage" class="btn btn-secondary btn-sm">
+                          Open in Triage
+                        </button>
+                      </div>
+                    </div>
+                    <div id="historyVerdictCard" class="verdict-card">
+                      <div class="verdict-header-row">
+                        <div class="verdict-title-group">
+                          <div id="historyVerdictHeadline" class="verdict-headline"></div>
+                          <div id="historyVerdictSubcopy" class="verdict-subcopy" hidden></div>
+                        </div>
+                        <div id="historyVerdictConfidenceWrap" class="verdict-confidence" hidden>
+                          <span class="verdict-confidence-label">Confidence</span>
+                          <span id="historyVerdictConfidenceVal" class="verdict-confidence-val mono"></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div id="historyTelemetryStrip" class="telemetry-strip mono"></div>
+                    <div id="historyInvarianceProof" class="invariance-proof mono" hidden></div>
+
+                    <div class="prob-section">
+                      <div id="historyProbTable" class="prob-table"></div>
+                      <p id="historyProbFootnote" class="footnote">
+                        AI-text resemblance reflects training-group similarity, never proof of authorship.
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Card 2: Commentary -->
+                  <div id="historyCommentaryCard" class="card-quiet commentary-card">
+                    <h2 id="historyCommentaryHeading" class="card-heading">Commentary</h2>
+                    <div id="historyCommentaryContainer" class="commentary-box"></div>
+                  </div>
+
+                  <!-- Card 3: Evidence -->
+                  <div class="card evidence-card">
+                    <div id="historyEvidenceTabList" class="underline-tabs" role="tablist" aria-label="History evidence details">
+                      <button
+                        type="button"
+                        id="historyTabBtnMessage"
+                        class="tab-btn is-active"
+                        role="tab"
+                        aria-selected="true"
+                        data-history-evidence-tab="message"
+                      >
+                        Message
+                      </button>
+                      <button
+                        type="button"
+                        id="historyTabBtnHeaders"
+                        class="tab-btn"
+                        role="tab"
+                        aria-selected="false"
+                        data-history-evidence-tab="headers"
+                      >
+                        Headers
+                      </button>
+                      <button
+                        type="button"
+                        id="historyTabBtnScope"
+                        class="tab-btn"
+                        role="tab"
+                        aria-selected="false"
+                        data-history-evidence-tab="scope"
+                      >
+                        Scope
+                      </button>
+                    </div>
+
+                    <div id="historyPanelMessage" class="evidence-panel"></div>
+                    <div id="historyPanelHeaders" class="evidence-panel" hidden></div>
+                    <div id="historyPanelScope" class="evidence-panel" hidden></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 3: Extension Companion and Pairing -->
+        <section id="view-extension" class="view" aria-label="Browser extension companion" hidden>
+          <div class="view-inner">
+            <div class="card status-strip">
+              <div class="status-cell">
+                <div class="status-cell-label">Bridge</div>
+                <div id="extBridgeEndpoint" class="status-cell-val mono">–</div>
+                <div id="extBridgeState" class="status-cell-meta">Starting</div>
+                <div id="extBridgeRecovery" class="status-cell-recovery" hidden>
+                  <button type="button" id="btnExtRestartBridge" class="ghost-link-btn">
+                    Restart engine
+                  </button>
+                  <button type="button" id="btnExtOpenEnv" class="ghost-link-btn">
+                    Environment
+                  </button>
+                </div>
+              </div>
+
+              <div class="status-cell">
+                <div class="status-cell-label">Extension pin</div>
+                <div id="extPinStatus" class="status-cell-val mono">Unpinned</div>
+                <div id="extPinMeta" class="status-cell-meta">Any Chrome extension</div>
+              </div>
+
+              <div class="status-cell">
+                <div class="status-cell-label">Webmail</div>
+                <div class="status-cell-val">Gmail, Outlook Web</div>
+                <div class="status-cell-meta">5 official origins</div>
+              </div>
+            </div>
+
+            <div class="card card-block">
+              <div class="card-header">
+                <h2 class="card-heading">Pairing code</h2>
+                <div id="pairingRotatedAt" class="muted-mono mono"></div>
+              </div>
+
+              <div class="pairing-code-row">
+                <code id="pairingCodeDisplay" class="code-field mono">SIGNET1:8511:••••••••••••</code>
+                <div class="button-group">
+                  <button type="button" id="btnCopyPairing" class="btn btn-primary">
+                    Copy pairing code
+                  </button>
+                  <button type="button" id="btnTogglePairing" class="btn btn-secondary">
+                    Show
+                  </button>
+                  <button type="button" id="btnRotateToken" class="btn btn-secondary">
+                    Rotate secret
+                  </button>
+                </div>
+              </div>
+
+              <div id="pairingFeedback" class="inline-feedback" hidden role="status"></div>
+            </div>
+
+            <div class="card card-block">
+              <h2 class="card-heading">Extension ID pin</h2>
+
+              <div id="detectedExtBanner" class="detected-ext-banner" hidden>
+                <div class="detected-ext-meta">
+                  <span class="detected-ext-label">Detected</span>
+                  <code id="detectedExtId" class="detected-ext-id mono"></code>
+                </div>
+                <button type="button" id="btnPinDetectedExt" class="btn btn-secondary-accent btn-sm">
+                  Pin detected ID
+                </button>
+              </div>
+
+              <div class="pin-form-row">
+                <input
+                  id="extIdInput"
+                  type="text"
+                  class="text-input mono"
+                  maxlength="32"
+                  placeholder="Extension ID (32 letters, a to p)"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+                <button type="button" id="btnPinExtId" class="btn btn-secondary">Pin ID</button>
+                <button type="button" id="btnClearExtId" class="btn btn-secondary">Clear pin</button>
+              </div>
+              <div id="pinFeedback" class="inline-feedback" hidden role="status"></div>
+            </div>
+
+            <div class="card card-block">
+              <h2 class="card-heading">Demo browser</h2>
+              <div class="demo-row">
+                <div class="segmented" role="radiogroup" aria-label="Demo browser target">
+                  <button
+                    type="button"
+                    class="segmented-btn is-active"
+                    data-demo-target="outlook"
+                    aria-checked="true"
+                  >
+                    Outlook Web
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    data-demo-target="gmail"
+                    aria-checked="false"
+                  >
+                    Gmail
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    data-demo-target="blank"
+                    aria-checked="false"
+                  >
+                    Extensions page
+                  </button>
+                </div>
+
+                <div class="button-group">
+                  <button type="button" id="btnLaunchDemo" class="btn btn-secondary">
+                    Launch demo browser
+                  </button>
+                </div>
+              </div>
+              <div id="demoBrowserFeedback" class="inline-feedback" hidden role="status"></div>
+            </div>
+
+            <div id="chromeSetupCard" class="card-quiet card-block-quiet">
+              <div class="card-header">
+                <h2 class="card-heading">Chrome setup</h2>
+                <button type="button" id="btnOpenExtFolder" class="btn btn-secondary btn-sm">
+                  Open extension folder
+                </button>
+              </div>
+              <ol class="step-list">
+                <li>
+                  Open <span class="mono">chrome://extensions</span>, enable Developer mode, and load
+                  <span id="extFolderPath" class="mono">system/extension/chrome-mv3</span>.
+                </li>
+                <li>
+                  Open Signet in the Chrome toolbar, expand Settings, and paste the pairing code.
+                </li>
+                <li>
+                  Open Gmail or Outlook Web and click Analyse on a message.
+                </li>
+              </ol>
+              <div id="chromeSetupFeedback" class="inline-feedback" hidden role="status"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 4: Environment Diagnostics -->
+        <section id="view-environment" class="view" aria-label="Environment diagnostics" hidden>
+          <div class="view-inner">
+            <div class="env-header">
+              <div class="env-header-meta">
+                <h1 class="env-heading">Environment</h1>
+                <div id="envCheckedAt" class="muted-mono mono">Not checked yet</div>
+              </div>
+              <div class="button-group">
+                <button type="button" id="btnRerunPreflight" class="btn btn-secondary">
+                  Re-run checks
+                </button>
+                <button type="button" id="btnVerifySha" class="btn btn-primary">
+                  Verify SHA-256
+                </button>
+              </div>
+            </div>
+
+            <div id="envFeedback" class="inline-feedback" hidden role="status"></div>
+
+            <div id="envChecksList" class="card checks-table"></div>
+
+            <div class="card-quiet env-logs-footer">
+              <span class="env-logs-note">Inspect redacted bridge, Ollama, and setup logs.</span>
+              <button type="button" id="btnOpenLogsFromEnv" class="btn btn-secondary btn-sm">
+                Open logs
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 5: Live Redacted Logs Console -->
+        <section id="view-logs" class="view" aria-label="Activity logs" hidden>
+          <div class="view-inner logs-view-inner">
+            <div class="view-header-bar">
+              <div class="view-header-left-row">
+                <h1 class="view-heading">Logs</h1>
+                <span class="log-tag">Redacted</span>
+                <span id="logsCountMeta" class="view-header-meta mono">0 entries</span>
+                <span id="logsActiveTaskBadge" class="task-badge mono" hidden>Running task</span>
+              </div>
+              <div class="button-group">
+                <button type="button" id="btnCopyLogs" class="btn btn-secondary btn-sm">
+                  Copy
+                </button>
+                <button type="button" id="btnClearLogs" class="btn btn-secondary btn-sm">
+                  Clear
+                </button>
+                <button type="button" id="btnExportLogs" class="btn btn-secondary btn-sm">
+                  Export log
+                </button>
+              </div>
+            </div>
+
+            <div id="logsFeedback" class="inline-feedback" hidden role="status"></div>
+
+            <div class="card logs-card">
+              <div class="logs-toolbar">
+                <div class="segmented logs-filter-pills" role="tablist" aria-label="Filter logs by source">
+                  <button
+                    type="button"
+                    class="segmented-btn is-active"
+                    role="tab"
+                    aria-selected="true"
+                    data-log-source="all"
+                  >
+                    All
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-log-source="bridge"
+                  >
+                    Bridge
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-log-source="ollama"
+                  >
+                    Ollama
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-log-source="pairing"
+                  >
+                    Pairing
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-log-source="security"
+                  >
+                    Security
+                  </button>
+                  <button
+                    type="button"
+                    class="segmented-btn"
+                    role="tab"
+                    aria-selected="false"
+                    data-log-source="system"
+                    title="Includes app, python, browser, and Streamlit events"
+                  >
+                    System
+                  </button>
+                </div>
+
+                <div class="logs-toolbar-right">
+                  <button
+                    type="button"
+                    id="logsPausedBadge"
+                    class="logs-paused-badge mono"
+                    title="Jump to latest log entries and resume auto-scroll"
+                    hidden
+                  ></button>
+                  <input
+                    id="logSearchInput"
+                    type="search"
+                    class="text-input logs-search-input"
+                    placeholder="Filter logs…"
+                    aria-label="Filter logs"
+                    autocomplete="off"
+                    spellcheck="false"
+                  >
+                  <label class="checkbox-row logs-autoscroll-label" for="chkLogAutoScroll">
+                    <input type="checkbox" id="chkLogAutoScroll" checked>
+                    <span>Auto-scroll</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="logEntriesViewport" class="logs-viewport mono" role="log" aria-live="polite">
+                <div class="logs-empty">No activity recorded yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 6: Settings & Locked Policy -->
+        <section id="view-settings" class="view" aria-label="Settings" hidden>
+          <div class="view-inner settings-view-inner">
+            <div class="view-header-bar">
+              <h1 class="view-heading">Settings</h1>
+              <span id="settingsFeedback" class="settings-inline-status" hidden role="status"></span>
+            </div>
+
+            <div id="settingsBanner" class="inline-feedback" hidden role="status"></div>
+
+            <!-- Card 1: General -->
+            <div class="card card-block">
+              <h2 class="card-heading">General</h2>
+              <div class="settings-rows">
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <div class="settings-row-title">Appearance</div>
+                  </div>
+                  <div class="segmented settings-theme-segmented" role="group" aria-label="Appearance mode">
+                    <button
+                      type="button"
+                      class="segmented-btn is-active"
+                      data-theme-mode="system"
+                      aria-pressed="true"
+                    >
+                      System
+                    </button>
+                    <button
+                      type="button"
+                      class="segmented-btn"
+                      data-theme-mode="light"
+                      aria-pressed="false"
+                    >
+                      Light
+                    </button>
+                    <button
+                      type="button"
+                      class="segmented-btn"
+                      data-theme-mode="dark"
+                      aria-pressed="false"
+                    >
+                      Dark
+                    </button>
+                  </div>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label class="settings-row-title" for="chkCloseToTray">Minimise to system tray on close</label>
+                    <div class="settings-row-hint">
+                      Keep the local bridge active for Chrome webmail triage when closing the window.
+                    </div>
+                  </div>
+                  <div class="settings-row-control">
+                    <label class="toggle-switch" for="chkCloseToTray">
+                      <input type="checkbox" id="chkCloseToTray" class="toggle-switch-input">
+                      <span class="toggle-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label class="settings-row-title" for="chkDefaultCommentary">Include local Llama commentary by default</label>
+                    <div class="settings-row-hint">
+                      Default state for the Triage commentary checkbox.
+                    </div>
+                  </div>
+                  <div class="settings-row-control">
+                    <label class="toggle-switch" for="chkDefaultCommentary">
+                      <input type="checkbox" id="chkDefaultCommentary" class="toggle-switch-input" checked>
+                      <span class="toggle-switch-track" aria-hidden="true"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Local engine -->
+            <div class="card card-block">
+              <h2 class="card-heading">Local engine</h2>
+              <div class="settings-rows">
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label class="settings-row-title" for="settingsModelSelect">Llama commentary model</label>
+                    <div id="settingsActiveModel" class="settings-row-hint mono">Active: auto</div>
+                  </div>
+                  <div class="settings-row-control">
+                    <select id="settingsModelSelect" class="select-input mono" aria-label="Llama commentary model">
+                      <option value="auto">Auto</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="settings-row">
+                  <div class="settings-row-info">
+                    <label class="settings-row-title" for="settingsPortInput">Loopback bridge port</label>
+                    <div class="settings-row-hint">
+                      Restarts the local bridge and updates the Chrome pairing code.
+                    </div>
+                  </div>
+                  <div class="port-control-group">
+                    <div class="port-input-wrap">
+                      <span class="port-prefix mono">127.0.0.1:</span>
+                      <input
+                        id="settingsPortInput"
+                        type="number"
+                        class="port-input mono"
+                        min="1024"
+                        max="65535"
+                        step="1"
+                        value="8511"
+                        aria-label="Loopback bridge port"
+                      >
+                    </div>
+                    <button type="button" id="btnSavePort" class="btn btn-primary btn-sm">
+                      Update port
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: Research policy (Read-only) -->
+            <div class="card-quiet card-block-quiet">
+              <div class="card-header">
+                <h2 class="card-heading">Research policy</h2>
+                <span class="policy-lock-badge">Locked</span>
+              </div>
+              <div class="kv-table policy-kv-table">
+                <div class="kv-row">
+                  <div class="kv-key">Classifier</div>
+                  <div id="policyClassifier" class="kv-val mono">–</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-key">Calibration temperature</div>
+                  <div id="policyTemperature" class="kv-val mono">–</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-key">Thresholds</div>
+                  <div id="policyThresholds" class="kv-val mono">–</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-key">Network scope</div>
+                  <div id="policyNetworkScope" class="kv-val mono">127.0.0.1 loopback only · zero telemetry · RAM-only session cache</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Keyboard shortcuts -->
+            <div class="card card-block">
+              <h2 class="card-heading">Keyboard shortcuts</h2>
+              <div class="shortcuts-grid">
+                <div class="shortcut-item">
+                  <span class="shortcut-label">Toggle sidebar</span>
+                  <span class="kbd-combo">
+                    <kbd class="kbd mono" data-shortcut-kbd="Ctrl+B">Ctrl+B</kbd>
+                    <span class="kbd-range">or</span>
+                    <kbd class="kbd mono" data-shortcut-kbd="Ctrl+\">Ctrl+\</kbd>
+                  </span>
+                </div>
+                <div class="shortcut-item">
+                  <span class="shortcut-label">Analyse email</span>
+                  <kbd class="kbd mono" data-shortcut-kbd="Ctrl+Enter">Ctrl+Enter</kbd>
+                </div>
+                <div class="shortcut-item">
+                  <span class="shortcut-label">Switch view</span>
+                  <span class="kbd-combo">
+                    <kbd class="kbd mono" data-shortcut-kbd="Ctrl+1">Ctrl+1</kbd>
+                    <span class="kbd-range">to</span>
+                    <kbd class="kbd mono" data-shortcut-kbd="Ctrl+6">Ctrl+6</kbd>
+                  </span>
+                </div>
+                <div class="shortcut-item">
+                  <span class="shortcut-label">Clear input or log search</span>
+                  <kbd class="kbd mono" data-shortcut-kbd="Ctrl+L">Ctrl+L</kbd>
+                </div>
+                <div class="shortcut-item">
+                  <span class="shortcut-label">Navigate session history</span>
+                  <span class="kbd-combo">
+                    <kbd class="kbd mono">↑</kbd>
+                    <span class="kbd-range">/</span>
+                    <kbd class="kbd mono">↓</kbd>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

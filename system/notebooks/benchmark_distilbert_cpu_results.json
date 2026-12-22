@@ -1,0 +1,47 @@
+{
+  "machine": {
+    "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+    "physical_cores": 6,
+    "logical_cores": 12,
+    "ram_gb": 31.9,
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.14.2",
+    "torch": "2.13.0+cpu",
+    "torch_threads": 6
+  },
+  "model": "distilbert-base-uncased",
+  "load_time_s": 13.7,
+  "model_ram_mb": 47,
+  "latency": {
+    "seq128_batch1": {
+      "mean_ms": 48.4,
+      "p50_ms": 45.2,
+      "p95_ms": 55.8
+    },
+    "seq256_batch1": {
+      "mean_ms": 76.1,
+      "p50_ms": 75.0,
+      "p95_ms": 80.8
+    },
+    "seq512_batch1": {
+      "mean_ms": 152.1,
+      "p50_ms": 146.0,
+      "p95_ms": 181.8
+    }
+  },
+  "throughput": {
+    "seq256_batch8": {
+      "mean_ms": 540.4,
+      "p50_ms": 525.0,
+      "p95_ms": 579.5,
+      "emails_per_s": 14.8
+    },
+    "seq256_batch16": {
+      "mean_ms": 1233.2,
+      "p50_ms": 1224.6,
+      "p95_ms": 1372.1,
+      "emails_per_s": 13.0
+    }
+  },
+  "peak_ram_mb": 712
+}

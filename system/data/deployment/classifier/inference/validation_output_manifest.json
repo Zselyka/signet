@@ -1,0 +1,42 @@
+{
+  "arrays": {
+    "validation_labels.npy": {
+      "dtype": "int64",
+      "sha256": "7b29d9975a1075ea911e44dc89c204e1f26fe05c282a416037728f54f6745a9e",
+      "shape": [
+        36493
+      ]
+    },
+    "validation_logits.npy": {
+      "dtype": "float32",
+      "sha256": "f16e7b55c95f12f938d46c068c057a811dede8a013c4207aed3ac4b26d308bd3",
+      "shape": [
+        36493,
+        3
+      ]
+    }
+  },
+  "candidate_model_files": {
+    "config.json": "a97f20ebf2956d56c6e2a274415d341ccb85bf413d0eb2549d5173a7c3512a69",
+    "model.safetensors": "a40177fb57485b8099c03eb19621e9e55512bb143b8a1135eb085ebd38b81d27",
+    "token_allocation.json": "71817647672b2e882d180a6c2b3454cf0cdbd207da66ec7a5873c46bda6b7f4d",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "tokenizer_config.json": "b568faa40e8980cc2daf9019ca9e631972ad6cb9835068fb1106a3b8b4c83c1b"
+  },
+  "environment": {
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.14.1"
+  },
+  "label_map": [
+    "legitimate email",
+    "phishing with lower AI-text resemblance",
+    "phishing with higher AI-text resemblance"
+  ],
+  "record_order": "validation.jsonl",
+  "run_config_sha256": "dbf41dc01e9d70fb70dba3ba5724aa39b0b07cf8329511f1c85436639f7a0fa2",
+  "run_result_sha256": "63b7ce36c34eae199abc2f4f70b7833b6854ef559a29385a8d7e89150740b959",
+  "schema_version": "fyp-validation-output-v1",
+  "validation_records_sha256": "a5e5f1d000615127016a0dc9197385808c2081cde917e1f30b27099cc69d9d2a"
+}

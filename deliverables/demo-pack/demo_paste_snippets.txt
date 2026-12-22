@@ -1,0 +1,62 @@
+================================================================================
+SIGNET FYP DEMO PASTE SNIPPETS (BORDERLINE / MANUAL REVIEW FALLBACKS)
+Project: Phishing Email Detection and AI-Text Resemblance Classification
+         using Deep Learning and Self-Hosted Language Models (Signet — khgan.com)
+Model  : Frozen DistilBERT TC-1 (T = 1.2; legitimate >= 80.0%;
+         overall phishing >= 50.0%; subclass margin >= 0.0%)
+Privacy: Synthetic fixtures only (RFC 2606 .example domains). Never paste or
+         upload real personal, university, or workplace emails.
+================================================================================
+
+HOW TO USE THIS FILE
+- Copy ONLY the lines between "--- COPY START ---" and "--- COPY END ---" and
+  paste them into Signet Desktop ("Triage" -> "Paste email") or the Streamlit
+  workbench ("Paste email" at http://127.0.0.1:8501).
+- Both snippets trigger the threshold abstention outcome:
+      uncertain/manual review
+  IMPORTANT: "uncertain/manual review" is an operating-threshold abstention
+  outcome, NOT a fourth model class. All three class probabilities are always
+  shown, and AI-text resemblance is never proof of authorship.
+
+
+================================================================================
+SNIPPET A: EMAIL #4 (WITH SUBJECT - MATCHES 04_borderline_manual_review.eml)
+Use case        : Direct paste test in Signet Desktop / Streamlit OR same text
+                  as Gmail demo message #4 ("04_borderline_manual_review.eml")
+Verified verdict: uncertain/manual review  (reason: no_operating_threshold_met)
+Verified probs  : legitimate email                         = 59.55%  (< 80.0%)
+                  phishing with lower AI-text resemblance  = 40.39%
+                  phishing with higher AI-text resemblance =  0.05%
+                  overall phishing probability             = 40.45%  (< 50.0%)
+Why it abstains : Neither threshold is met (59.55% < 80.0% legitimate and
+                  40.45% < 50.0% overall phishing), so Signet defers to manual
+                  review instead of forcing a confident label.
+================================================================================
+--- COPY START ---
+Subject: Schedule and billing note
+Hello,
+
+Please confirm the change to your account before Thursday.
+--- COPY END ---
+
+
+================================================================================
+SNIPPET B: NO-SUBJECT UAT EMAIL #4 FALLBACK (PASTE ONLY - DO NOT PUT IN GMAIL!)
+WARNING         : DO NOT import or send this snippet into Gmail!
+                  Gmail treats subject-less messages as "(no subject)", which
+                  looks unnatural in a demo inbox and alters Subject extraction.
+                  Use Snippet B ONLY as a paste fallback in Signet Desktop
+                  ("Triage" -> "Paste email") or Streamlit ("Paste email") if
+                  you want to reproduce the exact UAT Step 4 fixture verbatim.
+IMPORTANT       : Paste this single line verbatim with NO "Subject:" line.
+Verified verdict: uncertain/manual review  (reason: no_operating_threshold_met)
+Verified probs  : legitimate email                         = 70.29%  (< 80.0%)
+                  phishing with lower AI-text resemblance  = 29.67%
+                  phishing with higher AI-text resemblance =  0.04%
+                  overall phishing probability             = 29.71%  (< 50.0%)
+Why it abstains : Neither threshold is met (70.29% < 80.0% legitimate and
+                  29.71% < 50.0% overall phishing).
+================================================================================
+--- COPY START ---
+Please confirm the change to your account.
+--- COPY END ---

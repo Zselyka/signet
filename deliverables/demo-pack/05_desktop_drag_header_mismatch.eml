@@ -1,0 +1,43 @@
+From: Payroll Support <payroll@example.com>
+Reply-To: external-desk@example.net
+To: Staff Member <staff@example.com>
+Subject: Urgent: Verify bank details today
+Authentication-Results: mx.example.org; spf=fail; dkim=none; dmarc=fail
+Date: Thu, 26 Nov 2026 09:30:00 +0800
+Message-ID: <uat-sample-handover-01@example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="uat-mixed-01"
+
+--uat-mixed-01
+Content-Type: multipart/alternative; boundary="uat-boundary-01"
+
+--uat-boundary-01
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Valued Employee,
+
+As part of our routine payroll and invoice administration review, please verify your updated banking details and confirm your payment account information before the end of the business day to prevent any delay in your scheduled salary transfer.
+
+Please review the attached reference summary and reply promptly if any invoice or direct deposit details require correction.
+
+Best regards,
+Payroll Support Team
+--uat-boundary-01
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<html><body>
+<p>Dear Valued Employee,</p>
+<p>As part of our routine payroll and invoice administration review, please verify your updated banking details and confirm your payment account information before the end of the business day to prevent any delay in your scheduled salary transfer.</p>
+<p>Please review the attached reference summary and reply promptly if any invoice or direct deposit details require correction.</p>
+<p>Best regards,<br>Payroll Support Team</p>
+</body></html>
+--uat-boundary-01--
+--uat-mixed-01
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="payroll-update-notes.txt"
+
+Harmless synthetic attachment placeholder for local UAT testing (out of analysis scope).
+--uat-mixed-01--

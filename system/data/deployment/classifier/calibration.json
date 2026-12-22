@@ -1,0 +1,154 @@
+{
+  "relative_costs": {
+    "abstention": 1.0,
+    "false_phishing": 2.0,
+    "missed_phishing": 5.0,
+    "phishing_subclass_confusion": 1.0
+  },
+  "schema_version": "fyp-calibration-v1",
+  "selected_policy": {
+    "legitimate_threshold": 0.8,
+    "phishing_threshold": 0.5,
+    "subclass_margin_threshold": 0.0
+  },
+  "selection_trace": [
+    "minimum mean cost",
+    "higher minimum per-class coverage",
+    "higher overall coverage",
+    "higher macro-F1",
+    "lexicographically smallest threshold triple"
+  ],
+  "sensitivity": {
+    "10": {
+      "missed_phishing_cost": 10.0,
+      "selected_policy": {
+        "coverage": 0.9994245471734305,
+        "coverage_by_true_class": {
+          "legitimate email": 0.9994970802715767,
+          "phishing with higher AI-text resemblance": 1.0,
+          "phishing with lower AI-text resemblance": 0.9912280701754386
+        },
+        "legitimate_threshold": 0.95,
+        "macro_f1": 0.9865172885499908,
+        "mean_cost": 0.004576220097004905,
+        "minimum_class_coverage": 0.9912280701754386,
+        "n_abstained": 21,
+        "n_covered": 36472,
+        "per_class": {
+          "legitimate email": {
+            "f1": 0.9994690512784686,
+            "false_negatives_including_abstentions": 25,
+            "precision": 0.9996366583750245,
+            "recall": 0.9993015003771898,
+            "support": 35791
+          },
+          "phishing with higher AI-text resemblance": {
+            "f1": 0.9972299168975068,
+            "false_negatives_including_abstentions": 0,
+            "precision": 0.994475138121547,
+            "recall": 1.0,
+            "support": 360
+          },
+          "phishing with lower AI-text resemblance": {
+            "f1": 0.962852897473997,
+            "false_negatives_including_abstentions": 18,
+            "precision": 0.9788519637462235,
+            "recall": 0.9473684210526315,
+            "support": 342
+          }
+        },
+        "phishing_threshold": 0.5,
+        "relative_costs": {
+          "abstention": 1.0,
+          "false_phishing": 2.0,
+          "missed_phishing": 10.0,
+          "phishing_subclass_confusion": 1.0
+        },
+        "retained_error_count": 22,
+        "retained_errors": {
+          "legitimate email -> phishing with lower AI-text resemblance": 7,
+          "phishing with lower AI-text resemblance -> legitimate email": 13,
+          "phishing with lower AI-text resemblance -> phishing with higher AI-text resemblance": 2
+        },
+        "subclass_margin_threshold": 0.0,
+        "support_by_true_class": {
+          "legitimate email": 35791,
+          "phishing with higher AI-text resemblance": 360,
+          "phishing with lower AI-text resemblance": 342
+        },
+        "total_cost": 167.0
+      }
+    },
+    "3": {
+      "missed_phishing_cost": 3.0,
+      "selected_policy": {
+        "coverage": 1.0,
+        "coverage_by_true_class": {
+          "legitimate email": 1.0,
+          "phishing with higher AI-text resemblance": 1.0,
+          "phishing with lower AI-text resemblance": 1.0
+        },
+        "legitimate_threshold": 0.5,
+        "macro_f1": 0.9865871816460651,
+        "mean_cost": 0.0017537609952593648,
+        "minimum_class_coverage": 1.0,
+        "n_abstained": 0,
+        "n_covered": 36493,
+        "per_class": {
+          "legitimate email": {
+            "f1": 0.9996787305666913,
+            "false_negatives_including_abstentions": 7,
+            "precision": 0.9995530726256984,
+            "recall": 0.9998044201056131,
+            "support": 35791
+          },
+          "phishing with higher AI-text resemblance": {
+            "f1": 0.9972299168975068,
+            "false_negatives_including_abstentions": 0,
+            "precision": 0.994475138121547,
+            "recall": 1.0,
+            "support": 360
+          },
+          "phishing with lower AI-text resemblance": {
+            "f1": 0.962852897473997,
+            "false_negatives_including_abstentions": 18,
+            "precision": 0.9788519637462235,
+            "recall": 0.9473684210526315,
+            "support": 342
+          }
+        },
+        "phishing_threshold": 0.5,
+        "relative_costs": {
+          "abstention": 1.0,
+          "false_phishing": 2.0,
+          "missed_phishing": 3.0,
+          "phishing_subclass_confusion": 1.0
+        },
+        "retained_error_count": 25,
+        "retained_errors": {
+          "legitimate email -> phishing with lower AI-text resemblance": 7,
+          "phishing with lower AI-text resemblance -> legitimate email": 16,
+          "phishing with lower AI-text resemblance -> phishing with higher AI-text resemblance": 2
+        },
+        "subclass_margin_threshold": 0.0,
+        "support_by_true_class": {
+          "legitimate email": 35791,
+          "phishing with higher AI-text resemblance": 360,
+          "phishing with lower AI-text resemblance": 342
+        },
+        "total_cost": 64.0
+      }
+    }
+  },
+  "temperature": 1.2000000000000002,
+  "temperature_objective": "validation_nll",
+  "validation_output": {
+    "path": "inference/validation_output_manifest.json",
+    "sha256": "d76d0b8b51e4804ee165416844577423b355a148ea5bcf6361d55391c69a567c"
+  },
+  "validation_records_sha256": "a5e5f1d000615127016a0dc9197385808c2081cde917e1f30b27099cc69d9d2a",
+  "validation_report": {
+    "path": "validation_report.json",
+    "sha256": "9df9508a02b5d4998feeb66446d0c499312b6be0644396f2c0395fe05536027d"
+  }
+}

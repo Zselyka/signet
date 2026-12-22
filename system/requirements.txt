@@ -1,0 +1,8 @@
+torch>=2.13          # CPU build is sufficient for the classifier
+transformers>=5.0
+requests>=2.31
+streamlit>=1.40
+numpy>=1.26
+scikit-learn>=1.5
+psutil>=5.9          # benchmarks only
+# Commentary requires a local Ollama install with llama3.1:8b pulled.

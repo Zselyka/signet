@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local email corpora and model caches
+system/data/*
+!system/data/.gitkeep
+!system/data/deployment/
+*.gguf
+*.ckpt
+
+# Signet Electron desktop runtime and build artefacts
+system/desktop/node_modules/
+system/desktop/dist/
+system/desktop/out/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Frozen DistilBERT weights (255 MiB) are distributed via GitHub Releases v1.0.0
+# Fetch & SHA-256 verify with: python3 scripts/fetch_frozen_weights.py
+system/data/deployment/classifier/candidate_model/model.safetensors
+system/data/deployment/classifier/candidate_model/*.tmp
+system/desktop/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/

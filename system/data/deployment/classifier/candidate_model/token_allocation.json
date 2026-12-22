@@ -1,0 +1,16 @@
+{
+  "algorithm_version": "fyp-token-allocation-v1",
+  "body_rule": "balanced-head-tail-extra-to-head",
+  "max_length": 512,
+  "prefix_cap": 72,
+  "prefix_percentile": 99,
+  "schema_version": "fyp-token-allocation-v1",
+  "special_tokens": 2,
+  "tokenizer_identifier": "distilbert-base-uncased",
+  "tokenizer_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "training_prefix_token_max": 160,
+  "training_prefix_token_min": 47,
+  "training_prefix_token_p99": 72,
+  "training_record_count": 169231,
+  "training_records_sha256": "0682acd2392d162887a2b885e5847c9f9d5592468d0522bf3ae4cc49575f0cb4"
+}

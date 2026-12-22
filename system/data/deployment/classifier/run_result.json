@@ -1,0 +1,241 @@
+{
+  "candidate_model_files": {
+    "config.json": "a97f20ebf2956d56c6e2a274415d341ccb85bf413d0eb2549d5173a7c3512a69",
+    "model.safetensors": "a40177fb57485b8099c03eb19621e9e55512bb143b8a1135eb085ebd38b81d27",
+    "token_allocation.json": "71817647672b2e882d180a6c2b3454cf0cdbd207da66ec7a5873c46bda6b7f4d",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "tokenizer_config.json": "b568faa40e8980cc2daf9019ca9e631972ad6cb9835068fb1106a3b8b4c83c1b"
+  },
+  "configuration": "TC-1",
+  "device": "cuda",
+  "epochs": [
+    {
+      "epoch": 1,
+      "mean_seconds_per_update": 0.2832725324002271,
+      "mean_training_loss": 0.11550798072413994,
+      "skipped_optimiser_updates": 3,
+      "training_seconds": 2995.323757600001,
+      "validation_macro_f1": 0.9865871816460651,
+      "validation_metrics": {
+        "accuracy": 0.9993149371112268,
+        "confusion_matrix": [
+          [
+            35784,
+            7,
+            0
+          ],
+          [
+            16,
+            324,
+            2
+          ],
+          [
+            0,
+            0,
+            360
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "legitimate email",
+          "phishing with lower AI-text resemblance",
+          "phishing with higher AI-text resemblance"
+        ],
+        "macro_f1": 0.9865871816460651,
+        "per_class": {
+          "legitimate email": {
+            "f1": 0.9996787305666913,
+            "precision": 0.9995530726256984,
+            "recall": 0.9998044201056131,
+            "support": 35791
+          },
+          "phishing with higher AI-text resemblance": {
+            "f1": 0.997229916897507,
+            "precision": 0.994475138121547,
+            "recall": 1.0,
+            "support": 360
+          },
+          "phishing with lower AI-text resemblance": {
+            "f1": 0.962852897473997,
+            "precision": 0.9788519637462235,
+            "recall": 0.9473684210526315,
+            "support": 342
+          }
+        }
+      },
+      "validation_nll": 0.0035383845679461956
+    },
+    {
+      "epoch": 2,
+      "mean_seconds_per_update": 0.28311934635830494,
+      "mean_training_loss": 0.015129349083417443,
+      "skipped_optimiser_updates": 5,
+      "training_seconds": 2993.1377297,
+      "validation_macro_f1": 0.9627545782010388,
+      "validation_metrics": {
+        "accuracy": 0.9979722138492314,
+        "confusion_matrix": [
+          [
+            35789,
+            2,
+            0
+          ],
+          [
+            24,
+            318,
+            0
+          ],
+          [
+            48,
+            0,
+            312
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "legitimate email",
+          "phishing with lower AI-text resemblance",
+          "phishing with higher AI-text resemblance"
+        ],
+        "macro_f1": 0.9627545782010388,
+        "per_class": {
+          "legitimate email": {
+            "f1": 0.9989672305029866,
+            "precision": 0.9979922478458493,
+            "recall": 0.9999441200301752,
+            "support": 35791
+          },
+          "phishing with higher AI-text resemblance": {
+            "f1": 0.9285714285714286,
+            "precision": 1.0,
+            "recall": 0.8666666666666667,
+            "support": 360
+          },
+          "phishing with lower AI-text resemblance": {
+            "f1": 0.9607250755287009,
+            "precision": 0.99375,
+            "recall": 0.9298245614035088,
+            "support": 342
+          }
+        }
+      },
+      "validation_nll": 0.017189500853419304
+    },
+    {
+      "epoch": 3,
+      "mean_seconds_per_update": 0.28278408368948543,
+      "mean_training_loss": 0.0018931926006083902,
+      "skipped_optimiser_updates": 1,
+      "training_seconds": 2990.724469099998,
+      "validation_macro_f1": 0.9782384832394708,
+      "validation_metrics": {
+        "accuracy": 0.9988216918313101,
+        "confusion_matrix": [
+          [
+            35789,
+            2,
+            0
+          ],
+          [
+            22,
+            320,
+            0
+          ],
+          [
+            18,
+            1,
+            341
+          ]
+        ],
+        "confusion_matrix_labels": [
+          "legitimate email",
+          "phishing with lower AI-text resemblance",
+          "phishing with higher AI-text resemblance"
+        ],
+        "macro_f1": 0.9782384832394708,
+        "per_class": {
+          "legitimate email": {
+            "f1": 0.9994135716280369,
+            "precision": 0.9988835859220184,
+            "recall": 0.9999441200301752,
+            "support": 35791
+          },
+          "phishing with higher AI-text resemblance": {
+            "f1": 0.9728958630527818,
+            "precision": 1.0,
+            "recall": 0.9472222222222222,
+            "support": 360
+          },
+          "phishing with lower AI-text resemblance": {
+            "f1": 0.9624060150375939,
+            "precision": 0.9907120743034056,
+            "recall": 0.935672514619883,
+            "support": 342
+          }
+        }
+      },
+      "validation_nll": 0.009650197811424732
+    }
+  ],
+  "gpu_name": "AMD Radeon RX 6700 XT",
+  "peak_reserved_mib": 5898,
+  "precision": "fp16",
+  "protocol_id": "fyp-part2-experiment-v3",
+  "run_config_sha256": "dbf41dc01e9d70fb70dba3ba5724aa39b0b07cf8329511f1c85436639f7a0fa2",
+  "schema_version": "fyp-development-run-result-v1",
+  "seed": 20260726,
+  "selected_epoch": {
+    "epoch": 1,
+    "mean_seconds_per_update": 0.2832725324002271,
+    "mean_training_loss": 0.11550798072413994,
+    "skipped_optimiser_updates": 3,
+    "training_seconds": 2995.323757600001,
+    "validation_macro_f1": 0.9865871816460651,
+    "validation_metrics": {
+      "accuracy": 0.9993149371112268,
+      "confusion_matrix": [
+        [
+          35784,
+          7,
+          0
+        ],
+        [
+          16,
+          324,
+          2
+        ],
+        [
+          0,
+          0,
+          360
+        ]
+      ],
+      "confusion_matrix_labels": [
+        "legitimate email",
+        "phishing with lower AI-text resemblance",
+        "phishing with higher AI-text resemblance"
+      ],
+      "macro_f1": 0.9865871816460651,
+      "per_class": {
+        "legitimate email": {
+          "f1": 0.9996787305666913,
+          "precision": 0.9995530726256984,
+          "recall": 0.9998044201056131,
+          "support": 35791
+        },
+        "phishing with higher AI-text resemblance": {
+          "f1": 0.997229916897507,
+          "precision": 0.994475138121547,
+          "recall": 1.0,
+          "support": 360
+        },
+        "phishing with lower AI-text resemblance": {
+          "f1": 0.962852897473997,
+          "precision": 0.9788519637462235,
+          "recall": 0.9473684210526315,
+          "support": 342
+        }
+      }
+    },
+    "validation_nll": 0.0035383845679461956
+  },
+  "status": "development_candidate_not_frozen"
+}

@@ -1,0 +1,97 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22 (for Chrome MV3 & Electron DOM tests)
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Install Python test runtime (CPU)
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests numpy scikit-learn streamlit psutil
+
+      - name: Verify 12 non-weight manifest artifacts & SHA-256 digests
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          cdir = Path("system/data/deployment/classifier")
+          manifest = json.loads((cdir / "freeze_manifest.json").read_text(encoding="utf-8"))
+          checked = 0
+          for key, meta in manifest["artifact_links"].items():
+              if key == "model:model.safetensors":
+                  continue
+              fp = cdir / meta["path"]
+              assert fp.is_file(), f"Missing {fp}"
+              got = hashlib.sha256(fp.read_bytes()).hexdigest()
+              assert got == meta["sha256"], f"SHA mismatch for {key}: {got} != {meta['sha256']}"
+              checked += 1
+          assert checked == 12, f"Expected 12 manifest links checked, got {checked}"
+          print(f"[OK] Verified {checked}/12 tracked freeze_manifest SHA-256 links (model.safetensors shipped in v1.0.0 Release).")
+          PY
+
+      - name: Run core pipeline, UI, evaluation, corpus & deployment test suites
+        run: |
+          python system/tests/test_pipeline.py
+          python system/tests/test_app_ui.py
+          python system/tests/test_data_and_eval.py
+          python system/tests/test_commentary_selection.py
+          python system/tests/test_public_corpus_acquisition.py
+          python system/tests/test_secondary_corpus_import.py
+          python system/tests/test_corpus_preparation.py
+          python system/tests/test_benchmark_deployment.py
+
+      - name: Run Signet Chrome MV3 bridge & Electron workbench test suites
+        run: |
+          python system/extension/test_bridge.py
+          python system/desktop/test_workbench.py
+
+      - name: Run offline realtime-eval unit tests (excluding weights-dependent smoke)
+        run: |
+          python -m unittest             system.tests.test_realtime_eval.TestRedactionAndHeaders             system.tests.test_realtime_eval.TestLabelsCsvValidation             system.tests.test_realtime_eval.TestDeterministicEvaluationHarness             -v || python - <<'PY'
+          import unittest, sys
+          from pathlib import Path
+          sys.path.insert(0, str(Path("tools").resolve()))
+          sys.path.insert(0, str(Path("system/src").resolve()))
+          import importlib.util
+          spec = importlib.util.spec_from_file_location("test_realtime_eval", "system/tests/test_realtime_eval.py")
+          mod = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+          loader = unittest.TestLoader()
+          suite = unittest.TestSuite()
+          for name in dir(mod):
+              obj = getattr(mod, name)
+              if isinstance(obj, type) and issubclass(obj, unittest.TestCase):
+                  for tname in loader.getTestCaseNames(obj):
+                      if tname == "test_smoke_with_real_frozen_tc1_manifest":
+                          continue
+                      suite.addTest(obj(tname))
+          res = unittest.TextTestRunner(verbosity=2).run(suite)
+          if not res.wasSuccessful():
+              sys.exit(1)
+          PY
+
+      - name: Syntax check helper & training scripts
+        run: |
+          python -m py_compile scripts/fetch_frozen_weights.py system/src/*.py tools/run_realtime_email_eval.py

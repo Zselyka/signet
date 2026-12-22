@@ -1,0 +1,51 @@
+{
+  "name": "signet-workbench",
+  "productName": "Signet",
+  "version": "1.0.0",
+  "description": "Signet: Local Phishing-Email Triage Workbench",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test:syntax": "node --check main.js && node --check preload.js && node --check renderer/app.js",
+    "pack:win": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^43.9.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "edu.apu.fyp.signet",
+    "productName": "Signet",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "preflight.py",
+        "to": "preflight.py"
+      }
+    ],
+    "win": {
+      "icon": "assets/signet.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Signet-${version}-win-x64-portable.exe"
+    }
+  }
+}

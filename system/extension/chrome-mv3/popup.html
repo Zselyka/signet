@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signet</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="pa-topbar">
+    <div class="pa-brand">
+      <svg class="pa-brand-mark" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <rect class="pa-mark-frame" x="1.5" y="3.5" width="15" height="11" rx="1.5" stroke-width="1.3"/>
+        <path class="pa-mark-flap" d="M2 4.5L9 9.5L16 4.5" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon class="pa-mark-seal" points="9,6.7 11.8,9.5 9,12.3 6.2,9.5" stroke-width="0.85"/>
+      </svg>
+      <h1 class="pa-wordmark">
+        <span>Signet</span><span id="prototype-tag" class="pa-wordmark-tag" hidden>(prototype)</span>
+      </h1>
+      <span id="popup-health-dot" class="pa-health-dot is-checking" title="Checking local bridge…" aria-label="Local bridge status"></span>
+    </div>
+    <div class="pa-topbar-actions">
+      <button id="open-dashboard-btn" class="pa-btn pa-btn-ghost" type="button" title="Open Streamlit workbench (127.0.0.1:8501)">
+        Streamlit
+      </button>
+      <button id="settings-toggle" class="pa-btn pa-btn-ghost" type="button" aria-expanded="false" aria-controls="settings-panel">
+        Settings
+      </button>
+    </div>
+  </header>
+
+  <div id="notice-callout" class="pa-notice" role="status" hidden></div>
+
+  <section id="settings-panel" class="pa-settings" hidden aria-label="Local bridge settings">
+    <div class="pa-card-heading pa-settings-title">Local bridge settings</div>
+
+    <div class="pa-settings-section">
+      <div class="pa-settings-section-label">Pairing and bridge</div>
+
+      <div class="pa-card pa-settings-card">
+        <label class="pa-label" for="pairing-code-input">Quick pair from Signet Desktop</label>
+        <div class="pa-pair-row">
+          <input id="pairing-code-input" class="pa-input pa-input-mono" type="password" autocomplete="off" spellcheck="false" placeholder="SIGNET1:8511:...">
+          <button id="apply-pairing-btn" class="pa-btn pa-btn-primary pa-btn-pair" type="button">Pair bridge</button>
+        </div>
+      </div>
+
+      <div class="pa-card pa-settings-card">
+        <div class="pa-field">
+          <label class="pa-label" for="port-input">Loopback port</label>
+          <div class="pa-port-row">
+            <span class="pa-prefix">http://127.0.0.1:</span>
+            <input id="port-input" class="pa-input pa-input-mono" type="number" min="1024" max="65535" step="1" value="8511" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="pa-field">
+          <label class="pa-label" for="token-input">Session token</label>
+          <input id="token-input" class="pa-input pa-input-mono" type="password" autocomplete="off" spellcheck="false" placeholder="Paste token from Signet Desktop">
+        </div>
+
+        <div class="pa-field pa-field-last">
+          <div class="pa-label-row">
+            <span class="pa-label">Extension ID (for pinning)</span>
+            <button id="copy-id-btn" class="pa-link-btn" type="button">Copy ID</button>
+          </div>
+          <div id="extension-id-value" class="pa-id-box">Loading…</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pa-settings-section">
+      <div class="pa-settings-section-label">In-mailbox bar</div>
+
+      <div class="pa-card pa-settings-card">
+        <div class="pa-label">Gmail and Outlook Web</div>
+        <div class="pa-checkbox-stack">
+          <label class="pa-checkbox-label" for="auto-analyse-checkbox">
+            <input id="auto-analyse-checkbox" class="pa-checkbox" type="checkbox">
+            <span>Auto-analyse opened Gmail and Outlook Web messages (local only)</span>
+          </label>
+          <label id="auto-commentary-label" class="pa-checkbox-label pa-checkbox-sub is-disabled" for="auto-commentary-checkbox">
+            <input id="auto-commentary-checkbox" class="pa-checkbox" type="checkbox" disabled>
+            <span>Include local Llama commentary during auto-analysis</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="pa-btn-row pa-btn-row-even">
+      <button id="test-conn-btn" class="pa-btn pa-btn-secondary" type="button">Test connection</button>
+      <button id="save-settings-btn" class="pa-btn pa-btn-secondary" type="button">Save</button>
+    </div>
+
+    <div id="settings-status" class="pa-status-line" role="status" hidden></div>
+  </section>
+
+  <main id="main-panel" class="pa-main">
+    <div id="unpaired-hint" class="pa-inline-hint" hidden>
+      <span>Not paired yet. Paste your SIGNET1: pairing code from Signet Desktop in</span>
+      <button id="open-settings-hint-btn" class="pa-link-btn" type="button">Settings</button>
+    </div>
+
+    <div class="pa-btn-row pa-actions-primary">
+      <button id="extract-analyse-btn" class="pa-btn pa-btn-primary" type="button">Extract &amp; analyse</button>
+      <button id="extract-only-btn" class="pa-btn pa-btn-secondary" type="button">Extract only</button>
+    </div>
+
+    <div id="extract-meta" class="pa-meta-line" hidden></div>
+    <div id="extract-note" class="pa-extract-note" hidden></div>
+
+    <div class="pa-composer">
+      <label class="pa-sr-only" for="subject-input">Subject</label>
+      <input id="subject-input" class="pa-composer-subject" type="text" autocomplete="off" spellcheck="false" placeholder="Subject">
+      <label class="pa-sr-only" for="body-input">Message body</label>
+      <textarea id="body-input" class="pa-composer-body" rows="5" spellcheck="false" placeholder="Click Extract &amp; analyse on an open webmail message, or paste text directly"></textarea>
+    </div>
+
+    <div class="pa-controls-row">
+      <label class="pa-checkbox-label" for="commentary-checkbox">
+        <input id="commentary-checkbox" class="pa-checkbox" type="checkbox" checked>
+        <span>Local Llama commentary</span>
+      </label>
+      <div class="pa-controls-actions">
+        <button id="clear-input-btn" class="pa-ghost-link" type="button">Clear</button>
+        <button id="analyse-input-btn" class="pa-btn pa-btn-secondary pa-btn-compact" type="button">Analyse text</button>
+      </div>
+    </div>
+
+    <div id="error-callout" class="pa-banner pa-banner-error" role="alert" hidden></div>
+
+    <section id="result-section" class="pa-results" hidden aria-live="polite">
+      <div id="prototype-warning" class="pa-banner pa-banner-error" role="alert" hidden></div>
+
+      <div class="pa-card pa-verdict-panel">
+        <div class="pa-card-header">
+          <div class="pa-card-heading">Classifier result</div>
+          <button id="copy-summary-btn" class="pa-ghost-link" type="button">Copy summary</button>
+        </div>
+
+        <div id="verdict-callout" class="pa-verdict-card" role="status"></div>
+        <div id="telemetry-strip" class="pa-telemetry"></div>
+
+        <div class="pa-prob-section">
+          <div class="pa-card-heading">Probabilities</div>
+          <div id="probability-table" class="pa-prob-table"></div>
+        </div>
+
+        <div id="links-slot" class="pa-links-slot" hidden></div>
+      </div>
+
+      <div id="commentary-card" class="pa-card pa-commentary-card">
+        <div id="commentary-heading" class="pa-card-heading">Commentary</div>
+        <div id="commentary-box" class="pa-commentary-box"></div>
+      </div>
+    </section>
+
+    <footer class="pa-caveats">
+      AI-text resemblance reflects training-group similarity, never proof of authorship. Webmail DOM extraction excludes raw SMTP and Authentication-Results headers. Upload the full .eml file in Signet Desktop or the Streamlit app for header inspection.
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

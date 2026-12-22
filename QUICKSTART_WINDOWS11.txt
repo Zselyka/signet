@@ -1,0 +1,81 @@
+==============================================================================
+WINDOWS 11 QUICK START GUIDE - LOCAL PHISHING-EMAIL ANALYSIS TOOL (SIGNET)
+Signet — Offline Phishing & AI-Text Resemblance Analysis | Gan Kai Hong | khgan.com
+==============================================================================
+
+BEFORE YOU START (CRITICAL EXTRACTION RULE)
+------------------------------------------------------------------------------
+1. Extract this ZIP archive to a short LOCAL NTFS folder:
+       C:\Signet-FYP\
+   Do NOT extract into OneDrive, a OneDrive-synced Desktop/Documents folder,
+   a network share, or a network-mounted virtual drive. Those paths break
+   virtual environments and Docker bind mounts (exit code 125).
+2. Install prerequisites (install via official sites or winget in PowerShell):
+   - REQUIRED : Python 3.10 to 3.14 (tick 'Add python.exe to PATH')
+                winget install Python.Python.3.12
+   - OPTIONAL : Ollama for Windows (recommended for Stage 2 Llama commentary)
+                winget install Ollama.Ollama
+   - OPTIONAL : Node.js LTS (Mode B Signet Desktop only)
+                winget install OpenJS.NodeJS.LTS
+   - OPTIONAL : Docker Desktop, WSL 2 Linux containers (Mode C Docker only)
+   RAM: 8 GB min for Stage 1 DistilBERT only, 16 GB+ for Stage 2 Ollama q2_K.
+
+STEP 1: ONE-TIME SETUP (INTERNET REQUIRED ONCE)
+------------------------------------------------------------------------------
+Double-click:  1-Setup-Windows11.cmd
+(If Windows Defender SmartScreen appears, click 'More info' -> 'Run anyway'.)
+This creates system\.venv with CPU PyTorch, verifies all 13 linked classifier
+SHA-256 digests offline, and optionally prepares Electron 43.9.0 and pulls Ollama
+model llama3.1:8b-instruct-q2_K (~3.03 GiB).
+
+STEP 2: CHOOSE YOUR RUN MODE (3 PATHS)
+------------------------------------------------------------------------------
+MODE A - Core Streamlit Workbench (Recommended First Test & UAT):
+  Double-click:  2-Launch-Streamlit-Core.cmd
+  Open browser:  http://127.0.0.1:8501
+  Confirm top bar: TC-1 | T 1.20 | Thresholds 0.80 / 0.50 / 0.00 | Local
+
+MODE B - Signet Desktop Workbench + Chrome MV3 Extension (Post-Core Optional):
+  Double-click:  3-Launch-Signet-Desktop.cmd   (or Launch-Signet.cmd)
+  Chrome setup:  chrome://extensions -> Developer mode ON -> Load unpacked ->
+                 select C:\Signet-FYP\system\extension\chrome-mv3
+  Quick pair  :  Signet Extension tab -> Copy pairing code (SIGNET1:8511:...)
+                 -> Chrome icon -> Settings -> paste -> Pair bridge -> Analyse
+                 in Gmail/Outlook Web (or click Launch demo browser).
+
+MODE C - Hardened Offline 3-Container Docker Stack (Thesis Sec 4.3.4 / 5.3.6):
+  Double-click:  4-Docker-Offline.cmd
+  1) Run Option [1] (Prepare) once while online.
+  2) Disconnect Wi-Fi / Ethernet completely.
+  3) Run Option [2] (Start) and open http://127.0.0.1:8501 (Option [4] stops).
+
+STEP 3: TEST WITH SAFE SYNTHETIC SAMPLES (NEVER USE REAL PERSONAL EMAILS)
+------------------------------------------------------------------------------
+Paste Emails 1-4 from samples\uat_paste_samples.txt (copy between COPY START
+and COPY END). For Step 5, upload samples\uat_sample_handover.eml directly in
+the 'Upload .eml' tab. Expected frozen TC-1 outputs:
+  Email 1 (commentary OFF): legitimate email (1.00)
+  Email 2 (Load example)  : phishing with lower AI-text resemblance (1.00)
+  Email 3 (payroll lure)  : phishing with higher AI-text resemblance (1.00)
+  Email 4 (1 line, no Sub): uncertain/manual review (0.70 legit / 0.30 phish)
+  Step 5  (.eml upload)   : phishing with higher AI-text resemblance (1.00)
+                            + Headers tab: Reply-To mismatch, unverified
+                            Authentication-Results, attachment not analysed.
+
+STEP 4: RUN AUTOMATED REGRESSION TESTS
+------------------------------------------------------------------------------
+Double-click:  5-Run-Tests.cmd
+Runs 6 suites (162 tests). If Ollama is stopped, 2 live commentary tests skip
+automatically and the other 160 tests pass.
+
+RESEARCH SAFEGUARDS & QUICK TROUBLESHOOTING
+------------------------------------------------------------------------------
+- Exact 3 labels only. 'uncertain/manual review' is abstention, not class 4.
+- AI-text resemblance is never proof of authorship. Llama never alters
+  DistilBERT verdicts and never explains DistilBERT internals.
+- Local-only (127.0.0.1): no outbound calls, no URL fetch, no attachment run.
+- os error 1455 (paging file too small): increase Windows Virtual Memory and
+  confirm CPU PyTorch + llama3.1:8b-instruct-q2_K.
+- Ollama cold start takes ~30-60 s on first run (warm runs ~3-6 s). Stage 1
+  verdict appears immediately. Full guide: open README_WINDOWS11.md.
+==============================================================================

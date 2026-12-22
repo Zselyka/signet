@@ -1,0 +1,8 @@
+*
+!src/
+!src/*.py
+!.streamlit/
+!.streamlit/config.toml
+!docker/
+!docker/Dockerfile
+!docker/requirements-runtime.txt

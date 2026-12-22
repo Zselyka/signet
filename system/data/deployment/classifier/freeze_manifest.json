@@ -1,0 +1,77 @@
+{
+  "approval_record": "freeze_approval.json",
+  "artifact_links": {
+    "approved_candidate": {
+      "path": "freeze_candidate.json",
+      "sha256": "7002e0058dc9235185f04284019592ec981238991c15d1e85395c35eba436160"
+    },
+    "calibration": {
+      "path": "calibration.json",
+      "sha256": "8a33b74ff2273cce6d1dbe407bc2534a5771009bdb27ef0ff269c010b7f3206b"
+    },
+    "data_manifest": {
+      "path": "data_manifest.json",
+      "sha256": "c52843a3954b58f3133de347b1a3cf55c6d8169059866ea13251bde19ab915a6"
+    },
+    "model:config.json": {
+      "path": "candidate_model/config.json",
+      "sha256": "a97f20ebf2956d56c6e2a274415d341ccb85bf413d0eb2549d5173a7c3512a69"
+    },
+    "model:model.safetensors": {
+      "path": "candidate_model/model.safetensors",
+      "sha256": "a40177fb57485b8099c03eb19621e9e55512bb143b8a1135eb085ebd38b81d27"
+    },
+    "model:token_allocation.json": {
+      "path": "candidate_model/token_allocation.json",
+      "sha256": "71817647672b2e882d180a6c2b3454cf0cdbd207da66ec7a5873c46bda6b7f4d"
+    },
+    "owner_approval": {
+      "path": "freeze_approval.json",
+      "sha256": "edb7686f1c96c84f21899ff4a39e3a9c6d44ea55a6d5a7c4cdfb063286a7b01b"
+    },
+    "run_config": {
+      "path": "run_config.json",
+      "sha256": "dbf41dc01e9d70fb70dba3ba5724aa39b0b07cf8329511f1c85436639f7a0fa2"
+    },
+    "run_result": {
+      "path": "run_result.json",
+      "sha256": "63b7ce36c34eae199abc2f4f70b7833b6854ef559a29385a8d7e89150740b959"
+    },
+    "tokenizer:tokenizer.json": {
+      "path": "candidate_model/tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    "tokenizer:tokenizer_config.json": {
+      "path": "candidate_model/tokenizer_config.json",
+      "sha256": "b568faa40e8980cc2daf9019ca9e631972ad6cb9835068fb1106a3b8b4c83c1b"
+    },
+    "validation_output": {
+      "path": "inference/validation_output_manifest.json",
+      "sha256": "d76d0b8b51e4804ee165416844577423b355a148ea5bcf6361d55391c69a567c"
+    },
+    "validation_report": {
+      "path": "validation_report.json",
+      "sha256": "9df9508a02b5d4998feeb66446d0c499312b6be0644396f2c0395fe05536027d"
+    }
+  },
+  "base_model_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "configuration": "TC-1",
+  "created_at_utc": "2026-11-23T15:19:52.243228Z",
+  "epoch": 1,
+  "frozen_at_utc": "2026-11-23T15:26:37.864246Z",
+  "input_policy_version": "fyp-email-input-v2",
+  "label_map": [
+    "legitimate email",
+    "phishing with lower AI-text resemblance",
+    "phishing with higher AI-text resemblance"
+  ],
+  "schema_version": "fyp-freeze-manifest-v1",
+  "seed": 20260726,
+  "selected_policy": {
+    "legitimate_threshold": 0.8,
+    "phishing_threshold": 0.5,
+    "subclass_margin_threshold": 0.0
+  },
+  "state": "model_policy_frozen",
+  "temperature": 1.2000000000000002
+}

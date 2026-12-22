@@ -1,0 +1,14 @@
+From: Managing Director <director@supplier-billing-notice.example>
+To: Alex Lim <alex.lim@demo-mailbox.example>
+Subject: Urgent invoice payment - supplier account details changed
+Date: Thu, 26 Nov 2026 10:20:00 +0800
+Message-ID: <signet-demo-02-lower-ai-bec-ipv4@supplier-billing-notice.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear team,
+
+Our supplier has updated the banking details for outstanding invoice INV-2291. Please process the transfer to the new IBAN account today and keep this confidential until the audit closes. Confirm remittance at http://192.0.2.44/inv-2291.
+
+Managing Director

@@ -1,0 +1,100 @@
+name: fyp-phishing
+
+x-runtime: &runtime
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  logging:
+    driver: "none"
+
+services:
+  app:
+    <<: *runtime
+    image: fyp-phishing-app:local
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    init: true
+    environment:
+      PHISHING_FREEZE_MANIFEST: /classifier/freeze_manifest.json
+      PHISHING_OLLAMA_MODEL: "${PHISHING_OLLAMA_MODEL:-llama3.1:8b-instruct-q2_K}"
+      PHISHING_OLLAMA_USE_MMAP: "1"
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - type: bind
+        source: ${FYP_CLASSIFIER_DIR:?Set FYP_CLASSIFIER_DIR to the prepared classifier directory}
+        target: /classifier
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    networks: [analysis]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+
+  ollama:
+    <<: *runtime
+    image: ollama/ollama:0.32.5
+    user: "10001:10001"
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_healthy
+        restart: true
+    environment:
+      HOME: /tmp
+      OLLAMA_MODELS: /models
+      OLLAMA_HOST: "127.0.0.1:11434"
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NOPRUNE: "1"
+      OLLAMA_CONTEXT_LENGTH: "512"
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      LLAMA_ARG_REPACK: "0"
+    volumes:
+      - type: bind
+        source: ${FYP_OLLAMA_MODELS:?Set FYP_OLLAMA_MODELS to the prepared Ollama models directory}
+        target: /models
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+
+  web:
+    <<: *runtime
+    image: nginx:1.28-alpine
+    user: "101:101"
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    depends_on:
+      app:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    command: ["-c", "/etc/nginx/fyp.conf"]
+    ports:
+      - "127.0.0.1:${FYP_PORT:-8501}:8080"
+    volumes:
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/fyp.conf
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    networks: [ingress, analysis]
+
+networks:
+  analysis:
+    internal: true
+    enable_ipv6: false
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  ingress:
+    enable_ipv6: false

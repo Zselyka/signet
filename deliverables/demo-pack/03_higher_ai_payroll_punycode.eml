@@ -1,0 +1,20 @@
+From: IT Account Services <sso-notices@university-portal.example>
+To: Alex Lim <alex.lim@demo-mailbox.example>
+Subject: Action required: university payroll and SSO security verification
+Date: Thu, 26 Nov 2026 10:10:00 +0800
+Message-ID: <signet-demo-03-higher-ai-payroll-punycode@university-portal.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Colleague,
+
+As part of our scheduled security upgrade to the University Payroll and Single Sign-On portal, all staff accounts must complete a mandatory credential verification before 17:00 today to prevent temporary disruption to salary disbursement and email access.
+
+Please review your account status and confirm your institutional sign-in details using the verification portal below:
+https://xn--unversity-payroll-8ub.example/confirm?session=8492
+
+Thank you for your prompt cooperation in maintaining the integrity of our campus systems.
+
+Kind regards,
+IT Account Services
