@@ -47,5 +47,11 @@
     "portable": {
       "artifactName": "Signet-${version}-win-x64-portable.exe"
     }
+  },
+  "overrides": {
+    "tar": ">=8.0.2",
+    "minimatch": ">=11.0.8",
+    "plist": ">=5.0.1",
+    "semver": ">=7.8.6"
   }
 }
