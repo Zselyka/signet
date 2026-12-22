@@ -20,16 +20,19 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: "system/requirements.txt"
 
       - name: Set up Node.js 22 (for Chrome MV3 & Electron DOM tests)
         uses: actions/setup-node@v7
         with:
           node-version: "22"
 
-      - name: Install Python test runtime (CPU)
+      - name: Install Python test runtime (CPU-only PyTorch)
         run: |
           python -m pip install --upgrade pip
-          pip install requests numpy scikit-learn streamlit psutil
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            torch transformers requests streamlit numpy scikit-learn psutil
 
       - name: Verify 12 non-weight manifest artifacts & SHA-256 digests
         run: |
@@ -69,12 +72,11 @@ jobs:
 
       - name: Run offline realtime-eval unit tests (excluding weights-dependent smoke)
         run: |
-          python -m unittest             system.tests.test_realtime_eval.TestRedactionAndHeaders             system.tests.test_realtime_eval.TestLabelsCsvValidation             system.tests.test_realtime_eval.TestDeterministicEvaluationHarness             -v || python - <<'PY'
-          import unittest, sys
+          python - <<'PY'
+          import importlib.util, sys, unittest
           from pathlib import Path
           sys.path.insert(0, str(Path("tools").resolve()))
           sys.path.insert(0, str(Path("system/src").resolve()))
-          import importlib.util
           spec = importlib.util.spec_from_file_location("test_realtime_eval", "system/tests/test_realtime_eval.py")
           mod = importlib.util.module_from_spec(spec)
           spec.loader.exec_module(mod)
